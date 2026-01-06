@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Task Details</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+    <script src="app.js"></script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display">
+    <div
+        class="relative flex h-full min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto border-x border-[#e5e7eb] dark:border-[#283039]">
+        <div
+            class="sticky top-0 z-10 flex items-center bg-background-light dark:bg-background-dark p-4 pb-2 justify-between border-b border-[#e5e7eb] dark:border-[#283039]">
+            <a class="text-[#111418] dark:text-white flex size-12 shrink-0 items-center cursor-pointer"
+                href="index.html">
+                <span class="material-symbols-outlined" style="font-size: 24px;">arrow_back_ios</span>
+            </a>
+            <h2
+                class="text-[#111418] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em] flex-1 text-center">
+                Task Details</h2>
+            <div class="flex w-12 items-center justify-end">
+                <button id="edit-btn"
+                    class="text-primary text-base font-bold leading-normal tracking-[0.015em] shrink-0">Edit</button>
+            </div>
+        </div>
+        <div class="flex-1 flex flex-col p-4 gap-6">
+            <div class="flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <span
+                        class="text-[#6b7280] dark:text-[#9dabb9] text-xs font-bold uppercase tracking-wider">Status</span>
+                </div>
+                <div class="flex gap-3 overflow-x-auto pb-2 -mx-4 px-4 scrollbar-hide">
+                    <button
+                        class="flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#e5e7eb] dark:border-[#283039] bg-white dark:bg-[#1b252f] whitespace-nowrap active:scale-95 transition-all group shrink-0">
+                        <div class="size-2.5 rounded-full bg-slate-400"></div>
+                        <span class="text-[#111418] dark:text-white text-sm font-bold">To-do</span>
+                    </button>
+                    <button
+                        class="flex items-center gap-2 px-4 py-2.5 rounded-full bg-primary text-white whitespace-nowrap shadow-lg shadow-primary/25 active:scale-95 transition-all ring-2 ring-primary ring-offset-2 ring-offset-[#f6f7f8] dark:ring-offset-[#101922] shrink-0">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">autorenew</span>
+                        <span class="text-sm font-bold">In Progress</span>
+                    </button>
+                    <button
+                        class="flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#e5e7eb] dark:border-[#283039] bg-white dark:bg-[#1b252f] whitespace-nowrap active:scale-95 transition-all group shrink-0">
+                        <div class="size-2.5 rounded-full bg-purple-500"></div>
+                        <span class="text-[#111418] dark:text-white text-sm font-bold">In Review</span>
+                    </button>
+                    <button
+                        class="flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#e5e7eb] dark:border-[#283039] bg-white dark:bg-[#1b252f] whitespace-nowrap active:scale-95 transition-all group shrink-0">
+                        <div class="size-2.5 rounded-full bg-red-500"></div>
+                        <span class="text-[#111418] dark:text-white text-sm font-bold">Rejected</span>
+                    </button>
+                    <button
+                        class="flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#e5e7eb] dark:border-[#283039] bg-white dark:bg-[#1b252f] whitespace-nowrap active:scale-95 transition-all group shrink-0">
+                        <div class="size-2.5 rounded-full bg-emerald-500"></div>
+                        <span class="text-[#111418] dark:text-white text-sm font-bold">Accepted</span>
+                    </button>
+                    <button
+                        class="flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#e5e7eb] dark:border-[#283039] bg-white dark:bg-[#1b252f] whitespace-nowrap active:scale-95 transition-all group shrink-0">
+                        <div class="size-2.5 rounded-full bg-blue-500"></div>
+                        <span class="text-[#111418] dark:text-white text-sm font-bold">Completed</span>
+                    </button>
+                </div>
+            </div>
+            <div class="flex flex-col gap-2">
+                <label class="sr-only" for="task-title">Task Title</label>
+                <textarea
+                    class="w-full resize-none overflow-hidden rounded-lg bg-transparent text-[#111418] dark:text-white focus:outline-0 focus:ring-0 border-none p-0 text-2xl font-bold leading-tight placeholder:text-[#9dabb9] disabled:opacity-100 disabled:cursor-text"
+                    id="task-title-input" rows="2" disabled>Redesign Homepage Hero Section</textarea>
+            </div>
+            <div
+                class="flex flex-col gap-1 rounded-xl bg-white dark:bg-[#1b252f] overflow-hidden shadow-sm border border-[#e5e7eb] dark:border-[#283039]">
+                <span class="text-[#6b7280] dark:text-[#9dabb9] text-xs font-medium">Priority</span>
+                <div class="relative w-max">
+                    <select id="task-priority" disabled
+                        class="appearance-none bg-transparent border-none p-0 pr-6 text-[#111418] dark:text-white text-sm font-bold outline-none cursor-pointer focus:ring-0 disabled:opacity-100 disabled:cursor-text">
+                        <option value="High" selected>High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                    <span
+                        class="absolute right-0 top-1/2 -translate-y-1/2 material-symbols-outlined text-[#111418] dark:text-white pointer-events-none"
+                        style="font-size: 16px;">expand_more</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <div class="flex items-center justify-center size-10 rounded-full bg-[#f3f4f6] dark:bg-[#283039]">
+                    <span id="task-status-icon"
+                        class="material-symbols-outlined text-[#111418] dark:text-white">pending_actions</span>
+                </div>
+                <div class="flex flex-col flex-1">
+                    <span class="text-[#6b7280] dark:text-[#9dabb9] text-xs font-medium">Status</span>
+                    <div class="relative w-max">
+                        <select id="task-status" disabled
+                            class="appearance-none bg-transparent border-none p-0 pr-6 text-[#111418] dark:text-white text-sm font-bold outline-none cursor-pointer focus:ring-0 disabled:opacity-100 disabled:cursor-text">
+                            <option value="Todo">Todo</option>
+                            <option value="In Progress" selected>In Progress</option>
+                            <option value="In Review">In Review</option>
+                            <option value="Rejected">Rejected</option>
+                            <option value="Accepted">Accepted</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                        <span
+                            class="absolute right-0 top-1/2 -translate-y-1/2 material-symbols-outlined text-[#111418] dark:text-white pointer-events-none"
+                            style="font-size: 16px;">expand_more</span>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col gap-2 px-4 py-3 border-b border-[#f3f4f6] dark:border-[#283039]">
+                <div class="flex items-center gap-4 justify-between">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="flex items-center justify-center rounded-lg bg-[#f3f4f6] dark:bg-[#283039] text-[#111418] dark:text-white shrink-0 size-10">
+                            <span class="material-symbols-outlined" style="font-size: 20px;">calendar_today</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <p class="text-[#6b7280] dark:text-[#9dabb9] text-xs font-medium">Due Date</p>
+                            <input id="task-due-date" type="text" value="Oct 24, 2023 at 5:00 PM" disabled
+                                onfocus="(this.type='datetime-local')" onblur="(this.type='text')"
+                                class="bg-transparent border-none p-0 text-[#111418] dark:text-white text-sm font-medium focus:ring-0 placeholder:text-[#9dabb9] w-full disabled:opacity-100 disabled:cursor-text">
+                        </div>
+                    </div>
+                    <span class="material-symbols-outlined text-[#9dabb9]" style="font-size: 20px;">expand_more</span>
+                </div>
+                <!-- Dynamic Calendar Context -->
+                <div id="date-context-info" class="hidden pl-[52px] text-xs text-primary font-medium animate-pulse">
+                    <!-- JS will popuate: "📅 3 other tasks on this day" -->
+                </div>
+            </div>
+            <div class="flex items-center gap-4 px-4 py-3 justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="user-profile-pic bg-center bg-no-repeat bg-cover rounded-full size-10"
+                        data-alt="Profile picture of Alex M"
+                        style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBSvQA1ClEstSkKWz5BSF3vy6pl6ZzgdxthIri9JmaONsH1EvkUjsO_GYH1G4ls0CjA815iIj5xRR1I7OtmmYYX7byqI983vpW0nGDz0pMQ-qfWSPhqq7eGwsivMxc7mYSI7ivF8KjYvmPtwxeRPeOwCApcpnAeyQUe1CdLz6qDr0KZqd8vHFVaS6t_xR9bSfuM44oSmPHTF9LM8COa-pLBlgI0xI2pe8SbYIdoDDmw3i-FrYHYkoMlJjVnkYwBznbvi2GPFv0yCEg");'>
+                    </div>
+                    <div class="flex flex-col">
+                        <p class="text-[#6b7280] dark:text-[#9dabb9] text-xs font-medium">Assignee</p>
+                        <p class="text-[#111418] dark:text-white text-sm font-medium">Alex M.</p>
+                    </div>
+                </div>
+                <span class="material-symbols-outlined text-[#9dabb9]" style="font-size: 20px;">expand_more</span>
+            </div>
+            <!-- Category Row -->
+            <div
+                class="flex items-center gap-4 px-4 py-3 justify-between border-b border-[#f3f4f6] dark:border-[#283039]">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="flex items-center justify-center rounded-lg bg-[#f3f4f6] dark:bg-[#283039] text-[#111418] dark:text-white shrink-0 size-10">
+                        <span class="material-symbols-outlined" style="font-size: 20px;">category</span>
+                    </div>
+                    <div class="flex flex-col flex-1">
+                        <span class="text-[#6b7280] dark:text-[#9dabb9] text-xs font-medium">Category</span>
+                        <div class="relative w-max">
+                            <select id="task-category" disabled
+                                class="appearance-none bg-transparent border-none p-0 pr-6 text-[#111418] dark:text-white text-sm font-bold outline-none cursor-pointer focus:ring-0 disabled:opacity-100 disabled:cursor-text">
+                                <option selected>Work</option>
+                                <option>Personal</option>
+                                <option>Urgent</option>
+                            </select>
+                            <span
+                                class="absolute right-0 top-1/2 -translate-y-1/2 material-symbols-outlined text-[#111418] dark:text-white pointer-events-none"
+                                style="font-size: 16px;">expand_more</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Time Estimate Row -->
+            <div
+                class="flex items-center gap-4 px-4 py-3 justify-between border-b border-[#f3f4f6] dark:border-[#283039]">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="flex items-center justify-center rounded-lg bg-[#f3f4f6] dark:bg-[#283039] text-[#111418] dark:text-white shrink-0 size-10">
+                        <span class="material-symbols-outlined" style="font-size: 20px;">timer</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <p class="text-[#6b7280] dark:text-[#9dabb9] text-xs font-medium">Time Estimate</p>
+                        <input type="text" value="2h" id="task-estimate" disabled
+                            class="bg-transparent border-none p-0 text-[#111418] dark:text-white text-sm font-bold focus:ring-0 placeholder:text-[#9dabb9] w-20 disabled:opacity-100 disabled:cursor-text"
+                            placeholder="e.g. 1h">
+                    </div>
+                </div>
+            </div>
+            <!-- Tags Row -->
+            <div class="flex items-center gap-4 px-4 py-3 justify-between">
+                <div class="flex items-center gap-3">
+                    <div
+                        class="flex items-center justify-center rounded-lg bg-[#f3f4f6] dark:bg-[#283039] text-[#111418] dark:text-white shrink-0 size-10">
+                        <span class="material-symbols-outlined" style="font-size: 20px;">label</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <p class="text-[#6b7280] dark:text-[#9dabb9] text-xs font-medium">Tags</p>
+                        <div class="flex items-center gap-2 mt-1">
+                            <span
+                                class="px-2 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold">Design</span>
+                            <span
+                                class="px-2 py-0.5 rounded-md bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 text-xs font-bold">Mobile</span>
+                            <span class="material-symbols-outlined text-[#9dabb9] cursor-pointer hover:text-primary"
+                                style="font-size: 18px;">add_circle</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[#6b7280] dark:text-[#9dabb9]"
+                    style="font-size: 20px;">description</span>
+                <h3 class="text-[#111418] dark:text-white text-base font-semibold">Description</h3>
+            </div>
+            <div class="rounded-xl bg-white dark:bg-[#1b252f] p-4 border border-[#e5e7eb] dark:border-[#283039]">
+                <textarea
+                    class="w-full min-h-[120px] bg-transparent text-[#111418] dark:text-white focus:outline-0 focus:ring-0 border-none p-0 text-base font-normal leading-relaxed placeholder:text-[#9dabb9] resize-none disabled:opacity-100 disabled:cursor-text"
+                    id="task-description" disabled
+                    placeholder="Add a description...">Update the hero image to use the new 3D assets and change the CTA button copy to 'Get Started Free'.</textarea>
+            </div>
+        </div>
+        <!-- Messages Section -->
+        <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[#6b7280] dark:text-[#9dabb9]"
+                    style="font-size: 20px;">chat</span>
+                <h3 class="text-[#111418] dark:text-white text-base font-semibold">Messages</h3>
+            </div>
+            <div id="messages-container" class="flex flex-col gap-3 max-h-60 overflow-y-auto p-1">
+                <!-- Messages render here -->
+            </div>
+            <div class="flex gap-2 mt-2">
+                <input id="new-message-input" type="text" placeholder="Add a note..."
+                    class="flex-1 rounded-xl bg-white dark:bg-[#1b252f] border border-[#e5e7eb] dark:border-[#283039] p-3 text-[#111418] dark:text-white text-sm focus:ring-primary focus:border-primary">
+                <button id="send-message-btn"
+                    class="flex items-center justify-center size-11 rounded-xl bg-primary text-white shadow-lg hover:bg-primary/90 transition-colors">
+                    <span class="material-symbols-outlined" style="font-size: 20px;">send</span>
+                </button>
+            </div>
+        </div>
+        <div class="flex flex-col gap-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[#6b7280] dark:text-[#9dabb9]"
+                        style="font-size: 20px;">checklist</span>
+                    <h3 class="text-[#111418] dark:text-white text-base font-semibold">Subtasks</h3>
+                    <div class="px-2 py-0.5 rounded-full bg-[#f3f4f6] dark:bg-[#283039]">
+                        <p class="text-[#6b7280] dark:text-[#9dabb9] text-xs font-bold">1/2</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex flex-col gap-2">
+                <div
+                    class="group flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-[#1b252f] border border-[#e5e7eb] dark:border-[#283039] shadow-sm transition-all hover:border-primary/50">
+                    <button
+                        class="flex items-center justify-center size-6 shrink-0 rounded-full bg-primary border-2 border-primary text-white transition-all">
+                        <span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+                    </button>
+                    <span class="text-[#9ca3af] dark:text-[#6b7280] text-sm font-medium flex-1 line-through">Draft
+                        new copy</span>
+                    <button
+                        class="flex items-center gap-1 px-2 py-1 rounded-md bg-[#f3f4f6] dark:bg-[#283039] text-[#6b7280] dark:text-[#9dabb9] hover:bg-[#e5e7eb] dark:hover:bg-[#374151] transition-colors">
+                        <span class="material-symbols-outlined" style="font-size: 16px;">flag</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wide">Low</span>
+                    </button>
+                </div>
+                <div
+                    class="group flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-[#1b252f] border border-[#e5e7eb] dark:border-[#283039] shadow-sm transition-all hover:border-primary/50">
+                    <button
+                        class="flex items-center justify-center size-6 shrink-0 rounded-full border-2 border-[#d1d5db] dark:border-[#4b5563] text-transparent hover:border-primary hover:text-primary transition-all">
+                        <span class="material-symbols-outlined" style="font-size: 16px;">check</span>
+                    </button>
+                    <span class="text-[#111418] dark:text-white text-sm font-medium flex-1">Prepare 3D
+                        assets</span>
+                    <button
+                        class="flex items-center gap-1 px-2 py-1 rounded-md bg-[#fee2e2] dark:bg-[#3e1a1a] text-[#ef4444] hover:bg-[#fecaca] dark:hover:bg-[#522222] transition-colors">
+                        <span class="material-symbols-outlined"
+                            style="font-size: 16px; font-variation-settings: 'FILL' 1;">flag</span>
+                        <span class="text-[10px] font-bold uppercase tracking-wide">High</span>
+                    </button>
+                </div>
+                <button
+                    class="flex items-center gap-3 p-3 rounded-xl border border-dashed border-[#d1d5db] dark:border-[#4b5563] bg-transparent hover:bg-[#f9fafb] dark:hover:bg-[#1f2937] transition-all group w-full text-left">
+                    <div
+                        class="flex items-center justify-center size-6 shrink-0 rounded-full bg-[#f3f4f6] dark:bg-[#374151] text-[#6b7280] dark:text-[#9dabb9] group-hover:bg-primary group-hover:text-white transition-colors">
+                        <span class="material-symbols-outlined" style="font-size: 18px;">add</span>
+                    </div>
+                    <span
+                        class="text-[#6b7280] dark:text-[#9dabb9] text-sm font-medium group-hover:text-primary transition-colors">Add
+                        new subtask</span>
+                </button>
+            </div>
+        </div>
+        <div class="flex flex-col gap-2 pb-20">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[#6b7280] dark:text-[#9dabb9]"
+                    style="font-size: 20px;">attach_file</span>
+                <h3 class="text-[#111418] dark:text-white text-base font-semibold">Attachments</h3>
+            </div>
+            <div id="attachments-list" class="flex gap-4 overflow-x-auto pb-2 scrollbar-hide">
+                <!-- Attachments render here -->
+                <div id="add-attachment-btn"
+                    class="flex flex-col gap-2 shrink-0 w-32 cursor-pointer hover:opacity-80 transition-opacity">
+                    <div
+                        class="flex items-center justify-center rounded-xl aspect-square w-full bg-[#f3f4f6] dark:bg-[#283039] border border-[#e5e7eb] dark:border-[#283039]">
+                        <span class="material-symbols-outlined text-[#9dabb9]" style="font-size: 32px;">add</span>
+                    </div>
+                    <p class="text-[#111418] dark:text-white text-xs font-medium truncate">Add File</p>
+                </div>
+            </div>
+            <input type="file" id="attachment-input" class="hidden" accept="image/*,.pdf,.doc,.docx,.txt">
+        </div>
+    </div>
+    <div
+        class="sticky bottom-0 z-10 w-full p-4 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md border-t border-[#e5e7eb] dark:border-[#283039]">
+        <div class="flex gap-4">
+            <button id="delete-task-btn"
+                class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-[#fee2e2] dark:bg-[#3e1a1a] text-[#ef4444]">
+                <span class="material-symbols-outlined" style="font-size: 24px;">delete</span>
+            </button>
+            <button id="mark-complete-btn"
+                class="flex-1 flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-white text-base font-bold shadow-lg shadow-primary/30 active:scale-95 transition-transform">
+                <span class="material-symbols-outlined" style="font-size: 20px;">check_circle</span>
+                <span>Mark Complete</span>
+            </button>
+        </div>
+    </div>
+    </div>
+
+</body>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // 1. Get Task ID
+        const params = new URLSearchParams(window.location.search);
+        const taskId = params.get('id');
+
+        if (!taskId) {
+            window.location.href = 'index.html';
+            return;
+        }
+
+        let currentTask = TaskManager.getById(taskId);
+        if (!currentTask) {
+            alert('Task not found!');
+            window.location.href = 'index.html';
+            return;
+        }
+
+        if (isNew) {
+            // Create temporary new task object
+            currentTask = {
+                id: 'new-' + Date.now(),
+                title: 'New Task',
+                priority: 'Medium',
+                status: 'Todo',
+                dueDate: prefillDate ? new Date(prefillDate).toISOString() : new Date().toISOString(),
+                category: 'Personal',
+                estimate: '30m',
+                description: '',
+                messages: []
+            };
+        } else {
+            currentTask = TaskManager.getById(taskId);
+            if (!currentTask) {
+                alert('Task not found!');
+                window.location.href = 'index.html';
+                return;
+            }
+        }
+
+        // Helper for datetime-local format (YYYY-MM-DDTHH:mm)
+        function toDatetimeLocal(isoString) {
+            if (!isoString) return '';
+            const date = new Date(isoString);
+            const pad = (n) => n.toString().padStart(2, '0');
+            return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+        }
+
+        // Helper for display format
+        function toDisplayDate(isoString) {
+            if (!isoString) return '';
+            return new Date(isoString).toLocaleString();
+        }
+
+        // 2. Elements & Populate
+        const inputs = {
+            title: document.getElementById('task-title-input'),
+            description: document.getElementById('task-description'),
+            priority: document.getElementById('task-priority'),
+            status: document.getElementById('task-status'),
+            dueDate: document.getElementById('task-due-date'),
+            category: document.getElementById('task-category'),
+            estimate: document.getElementById('task-estimate')
+        };
+
+        // Populate initially (Display Mode)
+        inputs.title.value = currentTask.title || '';
+        inputs.description.value = currentTask.description || '';
+        inputs.priority.value = currentTask.priority || 'Medium';
+        inputs.status.value = currentTask.status || 'Todo';
+        // Note: The input has onfocus/onblur logic. We set the text value here.
+        inputs.dueDate.value = toDisplayDate(currentTask.dueDate);
+        inputs.category.value = currentTask.category || 'Personal';
+        inputs.estimate.value = currentTask.estimate || '';
+
+        // 3. Messages Logic (omitted for brevity, assume existing)
+        const messagesContainer = document.getElementById('messages-container');
+        const messageInput = document.getElementById('new-message-input');
+        const sendBtn = document.getElementById('send-message-btn');
+
+        function renderMessages() {
+            messagesContainer.innerHTML = '';
+            const messages = currentTask.messages || [];
+
+            if (messages.length === 0) {
+                messagesContainer.innerHTML = '<p class="text-xs text-[#9dabb9] italic p-2">No messages yet.</p>';
+                return;
+            }
+
+            messages.forEach(msg => {
+                const div = document.createElement('div');
+                div.className = "flex flex-col bg-white dark:bg-[#1b252f] p-3 rounded-xl border border-[#e5e7eb] dark:border-[#283039]";
+                div.innerHTML = `
+                    <p class="text-[#111418] dark:text-white text-sm">${msg.text}</p>
+                    <span class="text-[10px] text-[#9dabb9] mt-1">${new Date(msg.timestamp).toLocaleString()}</span>
+                `;
+                messagesContainer.appendChild(div);
+            });
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        renderMessages();
+
+        sendBtn.addEventListener('click', () => {
+            const text = messageInput.value.trim();
+            if (!text) return;
+
+            // If new task, add to local object messages
+            if (isNew) {
+                currentTask.messages.push({
+                    text: text,
+                    timestamp: Date.now(),
+                    sender: 'user'
+                });
+                renderMessages();
+                messageInput.value = '';
+            } else {
+                if (TaskManager.addMessage(taskId, text)) {
+                    currentTask = TaskManager.getById(taskId); // Refresh
+                    renderMessages();
+                    messageInput.value = '';
+                }
+            }
+        });
+
+        // 4. Edit/Save Logic
+        const editBtn = document.getElementById('edit-btn');
+        let isEditing = false;
+
+        function toggleEdit(forceState) {
+            isEditing = forceState !== undefined ? forceState : !isEditing;
+
+            if (isEditing) {
+                // Enable
+                Object.values(inputs).forEach(input => {
+                    input.disabled = false;
+                    input.parentElement.classList.add('ring-1', 'ring-primary/20', 'rounded-sm');
+                });
+
+                // Fix Date Input for Edit Mode
+                inputs.dueDate.type = 'datetime-local';
+                inputs.dueDate.value = toDatetimeLocal(currentTask.dueDate);
+                // Remove onfocus/onblur interference during edit
+                inputs.dueDate.onfocus = null;
+                inputs.dueDate.onblur = null;
+
+                editBtn.textContent = 'Save';
+                editBtn.classList.remove('text-primary');
+                editBtn.classList.add('text-emerald-500');
+            } else {
+                // Save
+                const updatedTask = {
+                    ...currentTask,
+                    title: inputs.title.value,
+                    description: inputs.description.value,
+                    priority: inputs.priority.value,
+                    status: inputs.status.value,
+                    dueDate: new Date(inputs.dueDate.value).toISOString(),
+                    category: inputs.category.value,
+                    estimate: inputs.estimate.value
+                };
+
+                TaskManager.save(updatedTask);
+                currentTask = updatedTask; // Update local ref
+
+                // Restore Display Mode
+                Object.values(inputs).forEach(input => {
+                    input.disabled = true;
+                    input.parentElement.classList.remove('ring-1', 'ring-primary/20', 'rounded-sm');
+                });
+
+                // Restore Date Input display
+                inputs.dueDate.type = 'text';
+                inputs.dueDate.value = toDisplayDate(currentTask.dueDate);
+                // Restore handlers
+                inputs.dueDate.onfocus = function () { this.type = 'datetime-local'; };
+                inputs.dueDate.onblur = function () { this.type = 'text'; };
+
+                editBtn.textContent = 'Edit';
+                editBtn.classList.remove('text-emerald-500');
+                editBtn.classList.add('text-primary');
+
+                // Update Icon
+                updateStatusIcon(currentTask.status);
+
+                // If it was new, reload to remove ?new=true param and set ID
+                // Also if we were editing (?edit=true), we want to clear that param so we don't auto-enter edit mode again.
+                window.location.href = `todo.html?id=${currentTask.id}`;
+            }
+        }
+
+        editBtn.addEventListener('click', () => toggleEdit());
+
+        // Helper to update icon
+        const statusIcon = document.getElementById('task-status-icon');
+        function updateStatusIcon(status) {
+            let icon = 'circle'; // Default Todo
+            if (status === 'In Progress') icon = 'pending';
+            if (status === 'In Review') icon = 'rate_review';
+            if (status === 'Rejected') icon = 'cancel';
+            if (status === 'Accepted') icon = 'check_circle';
+            if (status === 'Completed') icon = 'task_alt';
+
+            statusIcon.textContent = icon;
+
+            // Color update? Optional, but nice
+            statusIcon.className = "material-symbols-outlined text-[#111418] dark:text-white";
+            if (status === 'In Progress') statusIcon.classList.add('text-blue-500');
+            if (status === 'Rejected') statusIcon.classList.add('text-red-500');
+            if (status === 'Accepted' || status === 'Completed') statusIcon.classList.add('text-emerald-500');
+        }
+
+        // Initial call
+        updateStatusIcon(currentTask.status);
+
+        // Auto-Start Edit for New Tasks or Direct Edit Link
+        if (isNew || urlParams.get('edit') === 'true') {
+            toggleEdit(true);
+        }
+
+        // Helper to update Date Context
+        function updateDateContext(isoDateStr) {
+            const infoDiv = document.getElementById('date-context-info');
+            if (!isoDateStr || !infoDiv) return;
+
+            const date = new Date(isoDateStr);
+            const dateStr = date.toDateString();
+
+            // Fetch all tasks
+            const all = TaskManager.getAll();
+            // Filter for same day, excluding current task (if editing)
+            const others = all.filter(t => {
+                if (!t.dueDate || t.id === currentTask.id) return false;
+                return new Date(t.dueDate).toDateString() === dateStr && t.status !== 'Completed';
+            });
+
+            if (others.length > 0) {
+                infoDiv.textContent = `📅 ${others.length} other task${others.length === 1 ? '' : 's'} scheduled for this day`;
+                infoDiv.classList.remove('hidden');
+            } else {
+                infoDiv.classList.add('hidden');
+            }
+        }
+
+        // Initial Context Update
+        if (currentTask.dueDate) {
+            updateDateContext(currentTask.dueDate);
+        }
+
+        // 5. Mark Complete
+        const completeBtn = document.getElementById('mark-complete-btn');
+        if (currentTask.status === 'Completed') {
+            completeBtn.innerHTML = '<span class="material-symbols-outlined" style="font-size: 20px;">undo</span><span>Mark Incomplete</span>';
+        }
+
+        completeBtn.addEventListener('click', () => {
+            const isComplete = currentTask.status === 'Completed';
+            const newStatus = isComplete ? 'Todo' : 'Completed';
+
+            currentTask.status = newStatus;
+            TaskManager.save(currentTask);
+            window.location.reload();
+        });
+
+        // 6. Delete
+        const deleteBtn = document.getElementById('delete-task-btn');
+        deleteBtn.addEventListener('click', () => {
+            if (confirm('Delete this task?')) {
+                const all = TaskManager.getAll();
+                const filtered = all.filter(t => t.id !== taskId);
+                localStorage.setItem(TaskManager.storageKey, JSON.stringify(filtered));
+                window.location.href = 'index.html';
+            }
+        });
+
+        // 7. Attachments Logic
+        const attachmentInput = document.getElementById('attachment-input');
+        const addAttachmentBtn = document.getElementById('add-attachment-btn');
+        const attachmentsList = document.getElementById('attachments-list');
+
+        addAttachmentBtn.addEventListener('click', () => {
+            attachmentInput.click();
+        });
+
+        attachmentInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                const fileData = {
+                    name: file.name,
+                    type: file.type,
+                    data: event.target.result
+                };
+
+                // Compress if image
+                if (file.type.startsWith('image/')) {
+                    const img = new Image();
+                    img.onload = function () {
+                        const canvas = document.createElement('canvas');
+                        const ctx = canvas.getContext('2d');
+                        const maxWidth = 500;
+                        const maxHeight = 500;
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > height) {
+                            if (width > maxWidth) {
+                                height *= maxWidth / width;
+                                width = maxWidth;
+                            }
+                        } else {
+                            if (height > maxHeight) {
+                                width *= maxHeight / height;
+                                height = maxHeight;
+                            }
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        fileData.data = canvas.toDataURL('image/jpeg', 0.7);
+                        saveAttachment(fileData);
+                    };
+                    img.src = event.target.result;
+                } else {
+                    saveAttachment(fileData);
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+
+        function saveAttachment(fileData) {
+            if (TaskManager.addAttachment(taskId, fileData)) {
+                currentTask = TaskManager.getById(taskId);
+                renderAttachments();
+            } else {
+                alert('Failed to save attachment.');
+            }
+        }
+
+        function renderAttachments() {
+            // Clear list but keep add button
+            const children = Array.from(attachmentsList.children);
+            children.forEach(child => {
+                if (child.id !== 'add-attachment-btn') {
+                    attachmentsList.removeChild(child);
+                }
+            });
+
+            const attachments = currentTask.attachments || [];
+
+            // Insert before add button
+            attachments.forEach(att => {
+                const div = document.createElement('div');
+                div.className = "flex flex-col gap-2 shrink-0 w-32 group relative";
+
+                let preview = '';
+                if (att.type.startsWith('image/')) {
+                    preview = `<div class="bg-center bg-no-repeat bg-cover rounded-xl aspect-square w-full border border-[#e5e7eb] dark:border-[#283039]" style='background-image: url("${att.data}");'></div>`;
+                } else {
+                    preview = `
+                     <div class="flex items-center justify-center rounded-xl aspect-square w-full bg-[#f3f4f6] dark:bg-[#283039] border border-[#e5e7eb] dark:border-[#283039]">
+                         <span class="material-symbols-outlined text-[#9dabb9]" style="font-size: 32px;">description</span>
+                     </div>`;
+                }
+
+                div.innerHTML = `
+                     ${preview}
+                     <p class="text-[#111418] dark:text-white text-xs font-medium truncate">${att.name}</p>
+                 `;
+
+                // Insert at beginning (left) or before the button? 
+                // Design usually puts list then button. Let's insert before button.
+                attachmentsList.insertBefore(div, addAttachmentBtn);
+            });
+        }
+
+        // Initial render
+        renderAttachments();
+    });
+
+</script>
+
+</html>
